@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "Placement Portal",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "terminal.integrated.cwd": "${workspaceFolder}"
+  }
+}
