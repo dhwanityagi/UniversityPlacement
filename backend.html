@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Backend Status | Placement Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="status-page">
+    <main class="status-layout">
+      <section class="status-hero">
+        <p class="eyebrow">Backend API</p>
+        <h1>Placement Portal Backend</h1>
+        <p>This page is served by the Node.js backend. If the database is connected, the status below will turn green.</p>
+        <div class="status-actions">
+          <a class="primary-link" href="/">Open Website</a>
+          <button id="check-api" class="ghost-btn" type="button">Check API Again</button>
+        </div>
+      </section>
+
+      <section class="panel status-card">
+        <div class="panel-title">
+          <h3>Database Connection</h3>
+          <span>GET /api/health</span>
+        </div>
+        <div id="api-status" class="backend-state">Checking...</div>
+        <pre id="api-output" class="sql-box"></pre>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h3>Useful API Links</h3>
+          <span>Live backend routes</span>
+        </div>
+        <div class="api-link-grid">
+          <a href="/api/health">Health</a>
+          <a href="/api/dashboard">Dashboard Data</a>
+          <a href="/api/students">Students</a>
+          <a href="/api/companies">Companies</a>
+          <a href="/api/drives">Drives</a>
+          <a href="/api/applications">Applications</a>
+          <a href="/api/offers">Offers</a>
+          <a href="/api/reports/company-hires">Company Hires Report</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      async function checkApi() {
+        const status = document.getElementById("api-status");
+        const output = document.getElementById("api-output");
+        status.className = "backend-state";
+        status.textContent = "Checking...";
+        output.textContent = "";
+
+        try {
+          const response = await fetch("/api/health");
+          const data = await response.json();
+          output.textContent = JSON.stringify(data, null, 2);
+
+          if (response.ok && data.ok) {
+            status.className = "backend-state ok";
+            status.textContent = "Backend and MySQL are connected";
+          } else {
+            status.className = "backend-state error";
+            status.textContent = "Backend is running, but MySQL is not connected";
+          }
+        } catch (error) {
+          status.className = "backend-state error";
+          status.textContent = "Backend request failed";
+          output.textContent = error.message;
+        }
+      }
+
+      document.getElementById("check-api").addEventListener("click", checkApi);
+      checkApi();
+    </script>
+  </body>
+</html>

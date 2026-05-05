@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>University Placement Portal</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 7h12v12H6z"></path>
+              <path d="M8 7V5a4 4 0 0 1 8 0v2"></path>
+              <path d="M9 11h6"></path>
+              <path d="M9 15h4"></path>
+            </svg>
+          </div>
+          <div>
+            <h1>Placement Portal</h1>
+            <p>University Management</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-page="dashboard" type="button">
+            <span data-icon="layout"></span>
+            Dashboard
+          </button>
+          <button class="nav-item" data-page="students" type="button">
+            <span data-icon="users"></span>
+            Students
+          </button>
+          <button class="nav-item" data-page="academics" type="button">
+            <span data-icon="graduation"></span>
+            Departments & Programs
+          </button>
+          <button class="nav-item" data-page="companies" type="button">
+            <span data-icon="building"></span>
+            Companies & Roles
+          </button>
+          <button class="nav-item" data-page="drives" type="button">
+            <span data-icon="calendar"></span>
+            Drives & Eligibility
+          </button>
+          <button class="nav-item" data-page="applications" type="button">
+            <span data-icon="file"></span>
+            Applications
+          </button>
+          <button class="nav-item" data-page="rounds" type="button">
+            <span data-icon="target"></span>
+            Rounds & Results
+          </button>
+          <button class="nav-item" data-page="offers" type="button">
+            <span data-icon="trophy"></span>
+            Offers & Placements
+          </button>
+          <button class="nav-item" data-page="reports" type="button">
+            <span data-icon="bar"></span>
+            SQL Reports
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span>Academic Year</span>
+          <strong>2025-26</strong>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">DBMS Project</p>
+            <h2 id="page-title">Placement Dashboard</h2>
+            <p id="page-subtitle">Overview of placement statistics and performance metrics</p>
+          </div>
+          <div class="topbar-actions">
+            <span id="connection-status" class="status-pill">Checking database</span>
+            <button id="refresh-btn" class="icon-button" type="button" title="Refresh data">
+              <span data-icon="refresh"></span>
+            </button>
+          </div>
+        </header>
+
+        <section id="page-dashboard" class="page active">
+          <div id="stat-grid" class="stat-grid"></div>
+          <div class="panel-grid two">
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Company-wise Hires</h3>
+                <span>Accepted offers</span>
+              </div>
+              <div id="company-hires-chart" class="bar-chart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Application Status Distribution</h3>
+                <span>Live status mix</span>
+              </div>
+              <div id="status-donut" class="donut-wrap"></div>
+            </article>
+          </div>
+          <div class="panel-grid two">
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Department Placement View</h3>
+                <span>Academic performance</span>
+              </div>
+              <div id="department-chart" class="stack-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title">
+                <h3>Package Comparison</h3>
+                <span>CTC by role</span>
+              </div>
+              <div id="package-chart" class="package-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-students" class="page">
+          <div class="workspace-grid">
+            <article class="panel form-panel">
+              <div class="panel-title">
+                <h3>Student Record</h3>
+                <span>CRUD operation</span>
+              </div>
+              <form id="student-form" class="form-grid">
+                <input name="student_id" type="hidden">
+                <label>Name<input name="name" required placeholder="Student name"></label>
+                <label>CGPA<input name="cgpa" required type="number" min="0" max="10" step="0.01" placeholder="8.50"></label>
+                <label>Grad Year<input name="grad_year" required type="number" min="2020" max="2035" placeholder="2026"></label>
+                <label>Program<select name="program_id" required></select></label>
+                <label>Placement Status<select name="placed_status"><option value="0">Not Placed</option><option value="1">Placed</option></select></label>
+                <div class="form-actions">
+                  <button class="primary-btn" type="submit">Save Student</button>
+                  <button class="ghost-btn" type="reset">Clear</button>
+                </div>
+              </form>
+            </article>
+            <article class="panel">
+              <div class="table-toolbar">
+                <div class="panel-title">
+                  <h3>Students</h3>
+                  <span>Search, filter, edit</span>
+                </div>
+                <input id="student-search" class="search-input" placeholder="Search students">
+              </div>
+              <div id="students-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-academics" class="page">
+          <div class="panel-grid two">
+            <article class="panel form-panel">
+              <div class="panel-title">
+                <h3>Add Department</h3>
+                <span>Academic entity</span>
+              </div>
+              <form id="department-form" class="form-grid compact">
+                <label>Department Name<input name="dept_name" required placeholder="Computer Science"></label>
+                <button class="primary-btn" type="submit">Save Department</button>
+              </form>
+            </article>
+            <article class="panel form-panel">
+              <div class="panel-title">
+                <h3>Add Program</h3>
+                <span>FK to department</span>
+              </div>
+              <form id="program-form" class="form-grid compact">
+                <label>Level<input name="level" required placeholder="BTech"></label>
+                <label>Duration Years<input name="duration_years" type="number" required min="1" max="6" placeholder="4"></label>
+                <label>Department<select name="dept_id" required></select></label>
+                <button class="primary-btn" type="submit">Save Program</button>
+              </form>
+            </article>
+          </div>
+          <div class="panel-grid two">
+            <article class="panel">
+              <div class="panel-title"><h3>Departments</h3><span>Primary table</span></div>
+              <div id="departments-table" class="table-wrap"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><h3>Programs</h3><span>Department relationship</span></div>
+              <div id="programs-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-companies" class="page">
+          <div class="panel-grid two">
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>Add Company</h3><span>Corporate table</span></div>
+              <form id="company-form" class="form-grid compact">
+                <label>Company Name<input name="company_name" required placeholder="Amazon"></label>
+                <label>Industry<input name="industry" required placeholder="Tech"></label>
+                <label>Tier<select name="tier"><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option></select></label>
+                <button class="primary-btn" type="submit">Save Company</button>
+              </form>
+            </article>
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>Add Job Role</h3><span>Company role</span></div>
+              <form id="role-form" class="form-grid compact">
+                <label>Title<input name="title" required placeholder="Software Engineer"></label>
+                <label>Base Package<input name="base_package" type="number" required min="0" step="10000" placeholder="1500000"></label>
+                <label>CTC<input name="ctc" type="number" required min="0" step="10000" placeholder="1800000"></label>
+                <label>Bond Months<input name="bond_months" type="number" min="0" placeholder="0"></label>
+                <label>Company<select name="company_id" required></select></label>
+                <button class="primary-btn" type="submit">Save Role</button>
+              </form>
+            </article>
+          </div>
+          <div class="panel-grid two">
+            <article class="panel">
+              <div class="panel-title"><h3>Companies</h3><span>Tier and roles</span></div>
+              <div id="companies-table" class="table-wrap"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><h3>Job Roles</h3><span>Package details</span></div>
+              <div id="roles-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-drives" class="page">
+          <div class="panel-grid two">
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>Add Drive</h3><span>Role schedule</span></div>
+              <form id="drive-form" class="form-grid compact">
+                <label>Drive Date<input name="drive_date" type="date" required></label>
+                <label>Academic Year<input name="academic_year" required placeholder="2025-26"></label>
+                <label>Job Role<select name="role_id" required></select></label>
+                <button class="primary-btn" type="submit">Save Drive</button>
+              </form>
+            </article>
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>Add Eligibility</h3><span>One criteria per drive</span></div>
+              <form id="eligibility-form" class="form-grid compact">
+                <label>Drive<select name="drive_id" required></select></label>
+                <label>Minimum CGPA<input name="min_cgpa" type="number" min="0" max="10" step="0.01" required placeholder="7.00"></label>
+                <label>Max Backlogs<input name="max_backlogs" type="number" min="0" required placeholder="0"></label>
+                <label>Min Grad Year<input name="min_grad_year" type="number" min="2020" max="2035" required placeholder="2025"></label>
+                <button class="primary-btn" type="submit">Save Criteria</button>
+              </form>
+            </article>
+          </div>
+          <article class="panel">
+            <div class="table-toolbar">
+              <div class="panel-title"><h3>Drives & Eligibility</h3><span>Drive pipeline</span></div>
+              <div class="toolbar-actions">
+                <select id="eligible-drive-select"></select>
+                <button id="check-eligible-btn" class="ghost-btn" type="button">Check Eligible Students</button>
+              </div>
+            </div>
+            <div id="drives-table" class="table-wrap"></div>
+            <div id="eligible-students" class="mini-result"></div>
+          </article>
+        </section>
+
+        <section id="page-applications" class="page">
+          <div class="panel-grid two">
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>New Application</h3><span>Unique student + drive</span></div>
+              <form id="application-form" class="form-grid compact">
+                <label>Student<select name="student_id" required></select></label>
+                <label>Drive<select name="drive_id" required></select></label>
+                <label>Applied Date<input name="applied_at" type="date"></label>
+                <label>Status<select name="status"><option>Applied</option><option>Shortlisted</option><option>Rejected</option><option>Selected</option></select></label>
+                <button class="primary-btn" type="submit">Save Application</button>
+              </form>
+            </article>
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>Update Status</h3><span>Status history</span></div>
+              <form id="status-form" class="form-grid compact">
+                <label>Application<select name="app_id" required></select></label>
+                <label>New Status<select name="status"><option>Applied</option><option>Shortlisted</option><option>Rejected</option><option>Selected</option></select></label>
+                <button class="primary-btn" type="submit">Update Status</button>
+              </form>
+            </article>
+          </div>
+          <div class="panel-grid two">
+            <article class="panel">
+              <div class="panel-title"><h3>Applications</h3><span>Process tracking</span></div>
+              <div id="applications-table" class="table-wrap"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><h3>Status Timeline</h3><span>Audit trail</span></div>
+              <div id="history-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-rounds" class="page">
+          <div class="panel-grid two">
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>Add Round</h3><span>Drive rounds</span></div>
+              <form id="round-form" class="form-grid compact">
+                <label>Drive<select name="drive_id" required></select></label>
+                <label>Round Type<input name="round_type" required placeholder="Technical"></label>
+                <label>Round No<input name="round_no" type="number" min="1" required placeholder="2"></label>
+                <label>Weightage<input name="weightage" type="number" min="0" max="100" step="0.01" required placeholder="50"></label>
+                <button class="primary-btn" type="submit">Save Round</button>
+              </form>
+            </article>
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>Add Round Result</h3><span>Composite key</span></div>
+              <form id="round-result-form" class="form-grid compact">
+                <label>Round<select name="round_id" required></select></label>
+                <label>Application<select name="app_id" required></select></label>
+                <label>Score<input name="score" type="number" min="0" max="100" step="0.01" required placeholder="85"></label>
+                <label>Result<select name="result"><option>Pass</option><option>Fail</option></select></label>
+                <button class="primary-btn" type="submit">Save Result</button>
+              </form>
+            </article>
+          </div>
+          <div class="panel-grid two">
+            <article class="panel">
+              <div class="panel-title"><h3>Rounds</h3><span>Selection stages</span></div>
+              <div id="rounds-table" class="table-wrap"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><h3>Round Results</h3><span>Student performance</span></div>
+              <div id="round-results-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-offers" class="page">
+          <div class="panel-grid two">
+            <article class="panel form-panel">
+              <div class="panel-title"><h3>Create Offer</h3><span>One offer per application</span></div>
+              <form id="offer-form" class="form-grid compact">
+                <label>Application<select name="app_id" required></select></label>
+                <label>Offer Date<input name="offer_date" type="date" required></label>
+                <label>Offer Status<select name="offer_status"><option>Accepted</option><option>Rejected</option><option>Pending</option></select></label>
+                <label>Joining Date<input name="joining_date" type="date"></label>
+                <button class="primary-btn" type="submit">Save Offer</button>
+              </form>
+            </article>
+            <article class="panel form-panel accent-panel">
+              <div class="panel-title"><h3>Confirm Placement</h3><span>Transaction demo</span></div>
+              <form id="placement-form" class="form-grid compact">
+                <label>Offer<select name="offer_id" required></select></label>
+                <label>Placed Date<input name="placed_date" type="date"></label>
+                <button class="primary-btn success" type="submit">Accept Offer & Place Student</button>
+              </form>
+            </article>
+          </div>
+          <div class="panel-grid two">
+            <article class="panel">
+              <div class="panel-title"><h3>Offers</h3><span>Offer decisions</span></div>
+              <div id="offers-table" class="table-wrap"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><h3>Placements</h3><span>Confirmed records</span></div>
+              <div id="placements-table" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-reports" class="page">
+          <div id="report-grid" class="report-grid"></div>
+          <article class="panel report-output">
+            <div class="panel-title">
+              <h3 id="report-title">Run a report</h3>
+              <span id="report-explanation">Select any SQL report to show output and explanation.</span>
+            </div>
+            <pre id="report-sql" class="sql-box"></pre>
+            <div id="report-table" class="table-wrap"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
